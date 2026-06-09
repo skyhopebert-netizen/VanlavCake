@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VanLav Cake — Меню</title>
+<meta name="theme-color" content="#3b1f6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VanLav">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%233b1f6b'/><text x='50' y='44' font-size='22' font-family='Arial Black,sans-serif' font-weight='900' fill='white' text-anchor='middle' dominant-baseline='middle'>VAN</text><text x='50' y='68' font-size='22' font-family='Arial Black,sans-serif' font-weight='900' fill='%23bf5fff' text-anchor='middle' dominant-baseline='middle'>LAV</text></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%233b1f6b'/><text x='50' y='44' font-size='22' font-family='Arial Black,sans-serif' font-weight='900' fill='white' text-anchor='middle' dominant-baseline='middle'>VAN</text><text x='50' y='68' font-size='22' font-family='Arial Black,sans-serif' font-weight='900' fill='%23bf5fff' text-anchor='middle' dominant-baseline='middle'>LAV</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #080810;
+  --surface: #0f0f1a;
+  --card: #13131f;
+  --border: rgba(255,255,255,0.07);
+  --neon-pink: #ff2d78;
+  --neon-cyan: #00f0ff;
+  --neon-green: #39ff6e;
+  --neon-purple: #bf5fff;
+  --text: #f0f0ff;
+  --muted: rgba(240,240,255,0.45);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  padding: 60px 24px 50px;
+  overflow: hidden;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,240,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 80%);
+}
+.hero-glow-1 {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,45,120,0.18) 0%, transparent 70%);
+  top: -200px; left: -100px;
+  pointer-events: none;
+}
+.hero-glow-2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,240,255,0.12) 0%, transparent 70%);
+  top: -150px; right: -50px;
+  pointer-events: none;
+}
+.hero-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  margin-bottom: 14px;
+  position: relative;
+}
+.hero-title {
+  font-size: clamp(52px, 18vw, 130px);
+  font-weight: 700;
+  line-height: 0.88;
+  text-transform: lowercase;
+  letter-spacing: -3px;
+  position: relative;
+  background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.7) 50%, var(--neon-pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* NAV */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,8,16,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-inner {
+  display: flex;
+  padding: 0 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.nav-link {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 16px 18px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-link:hover { color: var(--text); }
+.nav-link.active {
+  color: var(--neon-pink);
+  border-bottom-color: var(--neon-pink);
+}
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 16px 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active {
+  color: var(--neon-cyan);
+  border-bottom-color: var(--neon-cyan);
+}
+
+/* MAIN */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 36px 20px 80px;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+.section-header {
+  margin-bottom: 28px;
+}
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.section-desc {
+  font-size: 13px;
+  color: var(--muted);
+  font-family: 'Space Mono', monospace;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  background: linear-gradient(135deg, rgba(0,240,255,0.04), rgba(255,45,120,0.04));
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0,240,255,0.3);
+  box-shadow: 0 0 30px rgba(0,240,255,0.08), 0 8px 32px rgba(0,0,0,0.4);
+}
+.card:hover::before { opacity: 1; }
+
+.card-stripe {
+  height: 3px;
+  width: 100%;
+}
+.card-stripe.coffee { background: linear-gradient(90deg, var(--neon-pink), #ff8c42); }
+.card-stripe.cold { background: linear-gradient(90deg, var(--neon-cyan), #0080ff); }
+.card-stripe.noncoffee { background: linear-gradient(90deg, var(--neon-green), #00c896); }
+.card-stripe.lemonade { background: linear-gradient(90deg, #ffdd00, #ff8c00); }
+.card-stripe.smoothie { background: linear-gradient(90deg, var(--neon-purple), #ff2d78); }
+.card-stripe.tea { background: linear-gradient(90deg, #ff6b9d, #c44dff); }
+
+.card-body { padding: 18px 20px 20px; }
+
+.card-cat {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.card-cat.coffee { color: var(--neon-pink); }
+.card-cat.cold { color: var(--neon-cyan); }
+.card-cat.noncoffee { color: var(--neon-green); }
+.card-cat.lemonade { color: #ffdd00; }
+.card-cat.smoothie { color: var(--neon-purple); }
+.card-cat.tea { color: #ff6b9d; }
+
+.card-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.card-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+.card-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.badge-cold {
+  background: rgba(0,240,255,0.1);
+  color: var(--neon-cyan);
+  border: 1px solid rgba(0,240,255,0.25);
+}
+.badge-grain {
+  background: rgba(200,169,110,0.12);
+  color: #c8a96e;
+  border: 1px solid rgba(200,169,110,0.25);
+}
+.badge-iced {
+  background: rgba(100,200,255,0.1);
+  color: #7dd8ff;
+  border: 1px solid rgba(100,200,255,0.25);
+}
+.badge-time {
+  background: rgba(255,45,120,0.12);
+  color: var(--neon-pink);
+  border: 1px solid rgba(255,45,120,0.2);
+}
+.badge-time.fast {
+  background: rgba(57,255,110,0.1);
+  color: var(--neon-green);
+  border: 1px solid rgba(57,255,110,0.2);
+}
+.badge-vol {
+  background: rgba(0,240,255,0.08);
+  color: var(--neon-cyan);
+  border: 1px solid rgba(0,240,255,0.15);
+}
+.badge-dish {
+  background: rgba(255,255,255,0.05);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.allergens {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.allergen-tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(255,180,0,0.1);
+  color: #ffb400;
+  border: 1px solid rgba(255,180,0,0.2);
+}
+
+/* MODAL */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.overlay.open { display: flex; }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid rgba(0,240,255,0.2);
+  border-radius: 20px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 0 60px rgba(0,240,255,0.08), 0 24px 80px rgba(0,0,0,0.6);
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-stripe { height: 3px; border-radius: 20px 20px 0 0; }
+
+.modal-header {
+  padding: 24px 24px 20px;
+  position: relative;
+}
+.modal-cat {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  padding-right: 40px;
+}
+.modal-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+.modal-body { padding: 0 24px 28px; }
+
+.modal-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(240,240,255,0.7);
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  background: rgba(0,240,255,0.04);
+  border-left: 2px solid var(--neon-cyan);
+  border-radius: 0 8px 8px 0;
+}
+.modal-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.ingr-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.ingr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.ingr-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.ingr-name { color: rgba(240,240,255,0.8); }
+.ingr-qty {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--neon-cyan);
+  font-weight: 700;
+}
+.garnish-row {
+  padding: 10px 14px;
+  background: rgba(191,95,255,0.07);
+  border: 1px solid rgba(191,95,255,0.15);
+  border-radius: 8px;
+  font-size: 13px;
+  color: rgba(240,240,255,0.7);
+}
+.garnish-row span { color: var(--neon-purple); font-weight: 600; }
+
+/* TIPS */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.tip-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+.tip-icon { font-size: 26px; margin-bottom: 10px; }
+.tip-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.tip-text { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ABOUT COFFEE */
+.coffee-bean-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.coffee-bean-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #c8a96e, #8b5e3c);
+}
+.bean-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.bean-flag { font-size: 36px; }
+.bean-origin {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.bean-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+.bean-use-tag {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(200,169,110,0.1);
+  border: 1px solid rgba(200,169,110,0.25);
+  color: #c8a96e;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.bean-descriptors {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.descriptor-tag {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.bean-divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 18px;
+}
+.bean-meta-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.bean-meta-item {
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.bean-meta-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.bean-meta-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neon-cyan);
+}
+.bean-story {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.bean-tip {
+  font-size: 13px;
+  color: rgba(240,240,255,0.7);
+  line-height: 1.6;
+  padding: 12px 16px;
+  background: rgba(0,240,255,0.04);
+  border-left: 2px solid var(--neon-cyan);
+  border-radius: 0 8px 8px 0;
+}
+.bean-tip strong { color: #fff; }
+
+.coffee-espresso-block {
+  margin-top: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+.espresso-params {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.esp-param {
+  text-align: center;
+  background: rgba(0,240,255,0.04);
+  border: 1px solid rgba(0,240,255,0.1);
+  border-radius: 12px;
+  padding: 14px 8px;
+}
+.esp-val {
+  font-family: 'Space Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  margin-bottom: 6px;
+}
+.esp-label {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+@media (max-width: 580px) {
+  .espresso-params { grid-template-columns: repeat(2, 1fr); }
+  .bean-use-tag { margin-left: 0; }
+}
+.tea-category { margin-bottom: 32px; }
+.tea-cat-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  font-family: 'Space Mono', monospace;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0,240,255,0.15);
+}
+.tea-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.tea-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.tea-card:hover {
+  border-color: rgba(0,240,255,0.25);
+  transform: translateY(-2px);
+}
+.tea-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.tea-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.tea-addons {
+  background: rgba(191,95,255,0.06);
+  border: 1px solid rgba(191,95,255,0.2);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-top: 8px;
+}
+.tea-addon-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--neon-purple);
+  font-family: 'Space Mono', monospace;
+  margin-bottom: 12px;
+}
+.tea-addon-list { display: flex; gap: 8px; flex-wrap: wrap; }
+.tea-addon-tag {
+  background: rgba(191,95,255,0.1);
+  border: 1px solid rgba(191,95,255,0.25);
+  color: var(--neon-purple);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 580px) {
+  .hero { padding: 48px 20px 40px; }
+  .main { padding: 28px 16px 60px; }
+  .cards { grid-template-columns: 1fr; }
+  .modal-body { padding: 0 18px 24px; }
+  .modal-header { padding: 20px 18px 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <p class="hero-label">// пособие для сотрудников</p>
+  <h1 class="hero-title">ванлав<br>кейк</h1>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('coffee',this)">Кофе</button>
+    <button class="nav-btn" onclick="showSection('classic',this)">Классика</button>
+    <button class="nav-btn" onclick="showSection('cold',this)">Холодный</button>
+    <button class="nav-btn" onclick="showSection('noncoffee',this)">Не кофе</button>
+    <button class="nav-btn" onclick="showSection('lemonade',this)">Лимонады</button>
+    <button class="nav-btn" onclick="showSection('smoothie',this)">Смузи</button>
+    <button class="nav-btn" onclick="showSection('tea',this)">Чаи</button>
+    <button class="nav-btn" onclick="showSection('teamenu',this)">Чайная карта</button>
+    <button class="nav-btn" onclick="showSection('aboutcoffee',this)">О кофе</button>
+    <button class="nav-btn" onclick="showSection('tips',this)">Советы</button>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="section active" id="coffee">
+    <div class="section-header">
+      <h2 class="section-title">Авторский кофе</h2>
+    </div>
+    <div class="cards" id="coffee-cards"></div>
+  </div>
+  <div class="section" id="classic">
+    <div class="section-header">
+      <h2 class="section-title">Кофейная классика</h2>
+    </div>
+    <div class="tea-category">
+      <div class="tea-cat-title" style="color:#c8a96e;border-bottom-color:rgba(200,169,110,0.2)">☕ Чёрный кофе</div>
+      <div class="cards" id="classic-black-cards"></div>
+    </div>
+    <div class="tea-category">
+      <div class="tea-cat-title" style="color:#c8a96e;border-bottom-color:rgba(200,169,110,0.2)">🥛 Молочный кофе</div>
+      <div class="cards" id="classic-milk-cards"></div>
+    </div>
+  </div>
+
+  <div class="section" id="cold">
+    <div class="section-header">
+      <h2 class="section-title">Холодный кофе</h2>
+    </div>
+    <div class="cards" id="cold-cards"></div>
+  </div>
+  <div class="section" id="noncoffee">
+    <div class="section-header">
+      <h2 class="section-title">Не кофе</h2>
+    </div>
+    <div class="cards" id="noncoffee-cards"></div>
+  </div>
+  <div class="section" id="lemonade">
+    <div class="section-header">
+      <h2 class="section-title">Лимонады</h2>
+    </div>
+    <div class="cards" id="lemonade-cards"></div>
+  </div>
+  <div class="section" id="smoothie">
+    <div class="section-header">
+      <h2 class="section-title">Смузи & Фрапучино</h2>
+    </div>
+    <div class="cards" id="smoothie-cards"></div>
+  </div>
+  <div class="section" id="tea">
+    <div class="section-header">
+      <h2 class="section-title">Фруктово-ягодные чаи</h2>
+    </div>
+    <div class="cards" id="tea-cards"></div>
+  </div>
+  <div class="section" id="teamenu">
+    <div class="section-header">
+      <h2 class="section-title">Чайная карта</h2>
+    </div>
+
+    <div class="tea-category">
+      <div class="tea-cat-title">🖤 Чёрный чай</div>
+      <div class="tea-cards">
+        <div class="tea-card">
+          <div class="tea-name">Байховый</div>
+          <div class="tea-desc">Купаж чёрного чая Ассам и китайского — ароматный и крепкий</div>
+        </div>
+        <div class="tea-card">
+          <div class="tea-name">Золотой бергамот</div>
+          <div class="tea-desc">Купаж цейлонского чая с натуральным бергамотом и китайского Дянь Хун</div>
+        </div>
+        <div class="tea-card">
+          <div class="tea-name">Кавказский высокогорный</div>
+          <div class="tea-desc">Купаж чёрного высокогорного чая, кавказского чабреца, марокканской мяты и выдержанных корок мандарина</div>
+        </div>
+        <div class="tea-card">
+          <div class="tea-name">Шу Пуэр старое дерево</div>
+          <div class="tea-desc">Китайский чёрный чай, выдержанный 8 лет</div>
+        </div>
+        <div class="tea-card">
+          <div class="tea-name">ГАБА Янтарная</div>
+          <div class="tea-desc">Красный улун с нежным медово-сливочным вкусом — увеличивает концентрацию внимания</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tea-category">
+      <div class="tea-cat-title">🍃 Зелёный чай</div>
+      <div class="tea-cards">
+        <div class="tea-card">
+          <div class="tea-name">Весенний</div>
+          <div class="tea-desc">Классический зелёный чай Мао Фэн</div>
+        </div>
+        <div class="tea-card">
+          <div class="tea-name">Шен Пуэр</div>
+          <div class="tea-desc">Зелёный чай с больших чайных деревьев тропического леса Мэнхай</div>
+        </div>
+        <div class="tea-card">
+          <div class="tea-name">Сливочный улун с османтусом</div>
+          <div class="tea-desc">Тайваньский бирюзовый улун с молочным ароматом</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tea-category">
+      <div class="tea-cat-title">🌿 Травяной чай</div>
+      <div class="tea-cards">
+        <div class="tea-card">
+          <div class="tea-name">Алтайский сбор</div>
+          <div class="tea-desc">Мята, мелисса, душица, ромашка, лимонник, хризантема, роза, зверобой, кипрей, календула</div>
+        </div>
+        <div class="tea-card">
+          <div class="tea-name">Гречишный чай</div>
+          <div class="tea-desc">Обжаренная гречиха — ореховый вкус, без кофеина</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tea-category">
+      <div class="tea-cat-title">🍓 Ягодный чай</div>
+      <div class="tea-cards">
+        <div class="tea-card">
+          <div class="tea-name">Садовые ягоды</div>
+          <div class="tea-desc">Сублимированные ягоды малины, клубники, смородины, шиповник, мята, гибискус, чёрный чай</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tea-addons">
+      <div class="tea-addon-title">➕ Добавки к чаю</div>
+      <div class="tea-addon-list">
+        <span class="tea-addon-tag">Мята</span>
+        <span class="tea-addon-tag">Ромашка</span>
+        <span class="tea-addon-tag">Липа</span>
+        <span class="tea-addon-tag">Чабрец</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="aboutcoffee">
+    <div class="section-header">
+      <h2 class="section-title">О кофе</h2>
+    </div>
+
+    <div class="coffee-bean-card">
+      <div class="bean-header">
+        <div class="bean-flag">🇨🇴</div>
+        <div>
+          <div class="bean-origin">Колумбия · Регион Киндио</div>
+          <div class="bean-name">Хайро Арсила</div>
+        </div>
+        <div class="bean-use-tag">Эспрессо / Американо</div>
+      </div>
+      <div class="bean-descriptors">
+        <span class="descriptor-tag">🍓 Клубничный джем</span>
+        <span class="descriptor-tag">🌰 Макадамия</span>
+        <span class="descriptor-tag">🍫 Какао</span>
+        <span class="descriptor-tag">🥃 Ликёр</span>
+        <span class="descriptor-tag">🍋 Кафрский лайм</span>
+        <span class="descriptor-tag">🍵 Чёрный чай</span>
+      </div>
+      <div class="bean-divider"></div>
+      <div class="bean-meta-row">
+        <div class="bean-meta-item">
+          <div class="bean-meta-label">Обработка</div>
+          <div class="bean-meta-val">Двойная натуральная ферментация</div>
+        </div>
+      </div>
+      <div class="bean-story">
+        Регион Киндио — самое сердце колумбийской кофейной зоны: изумрудные холмы, вулканические почвы, идеальный баланс солнца и дождя. Хайро Арсила — фермер в третьем поколении с фермы Маракай. Начав менеджером на втором по величине кофейном производстве Колумбии, в 1987 году он купил первую ферму, а сегодня вместе с сыновьями Карлосом и Фелипе превратил её в лабораторию вкуса.
+        <br><br>
+        Кофе проходит многоступенчатую двойную ферментацию: 48 ч анаэробная → 24 ч аэробная пауза → ещё 48 ч анаэробная. Финал — сушка на африканских кроватях при температуре ниже 35°C.
+      </div>
+      <div class="bean-tip">
+        💬 <strong>Как рассказать гостю:</strong> «У нас колумбийское зерно с ярким фруктовым профилем — клубничный джем, лайм и ореховая сладость макадамии. Очень необычно для кофе»
+      </div>
+    </div>
+
+    <div class="coffee-bean-card" style="margin-top:20px">
+      <div class="bean-header">
+        <div class="bean-flag">🇪🇹</div>
+        <div>
+          <div class="bean-origin">Эфиопия · Иргачефф</div>
+          <div class="bean-name">Сидамо</div>
+        </div>
+        <div class="bean-use-tag">Молочные напитки</div>
+      </div>
+      <div class="bean-descriptors">
+        <span class="descriptor-tag">🫐 Чернослив</span>
+        <span class="descriptor-tag">🍊 Апельсин</span>
+        <span class="descriptor-tag">🍫 Молочный шоколад</span>
+      </div>
+      <div class="bean-divider"></div>
+      <div class="bean-meta-row">
+        <div class="bean-meta-item">
+          <div class="bean-meta-label">Обработка</div>
+          <div class="bean-meta-val">Натуральная</div>
+        </div>
+      </div>
+      <div class="bean-story">
+        Сладкий микролот из Иргачеффа — одного из самых известных кофейных округов мира. Особенно раскрывается в эспрессо: приятная сладость и цветочные ноты делают его идеальным в чистом виде. При натуральной обработке ягоды собирают вручную, тщательно сортируют и флотируют, затем регулярно переворачивают до достижения 12% влажности — это сохраняет природную сладость зерна.
+      </div>
+      <div class="bean-tip">
+        💬 <strong>Как рассказать гостю:</strong> «Эфиопское зерно — очень мягкое и сладкое, с нотами кураги и молочного шоколада. Отлично раскрывается в латте и капучино»
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section" id="tips">
+    <div class="section-header">
+      <h2 class="section-title">Советы</h2>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card"><div class="tip-icon">☕</div><div class="tip-title">Раф — не капучино</div><div class="tip-text">Взбивается вместе с заготовкой в питчере — текстура нежнее и плотнее латте.</div></div>
+      <div class="tip-card"><div class="tip-icon">🍵</div><div class="tip-title">Матча — не чай</div><div class="tip-text">Разводится в воде не выше 65° — иначе горечь. Объясните гостю это как плюс.</div></div>
+      <div class="tip-card"><div class="tip-icon">🧋</div><div class="tip-title">Фрапучино — десерт</div><div class="tip-text">Содержит мороженое. Предлагайте вместо десерта или к лёгкой выпечке.</div></div>
+      <div class="tip-card"><div class="tip-icon">🍋</div><div class="tip-title">Лимонады — авторские</div><div class="tip-text">Все на чайных базах (жасмин, гречиха, улун) — это не просто газировка.</div></div>
+      <div class="tip-card"><div class="tip-icon">🌿</div><div class="tip-title">Не кофе — для всех</div><div class="tip-text">Ходзича, матча, какао — идеально для гостей без кофеина или поздним вечером.</div></div>
+
+      <div class="tip-card" style="grid-column:1/-1;background:rgba(191,95,255,0.05);border-color:rgba(191,95,255,0.2)">
+        <div class="tip-icon">💬</div>
+        <div class="tip-title" style="color:var(--neon-purple);margin-bottom:14px">Как предлагать дополнительно</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px">
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px">
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px">🍋 Лимон к чаю</div>
+            <div style="font-size:12px;color:rgba(240,240,255,0.55);line-height:1.6">«Добавить лимон к чаю?» — предлагайте всегда при заказе горячего чая</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px">
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px">🫧 Вода</div>
+            <div style="font-size:12px;color:rgba(240,240,255,0.55);line-height:1.6">«Газированную или негазированную?» — предлагайте к любому заказу</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px">
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px">🍬 Сироп</div>
+            <div style="font-size:12px;color:rgba(240,240,255,0.55);line-height:1.6">«Добавить сироп? Есть ваниль, карамель, топинамбур» — к кофе и латте</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px">
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px">🥛 Альт. молоко</div>
+            <div style="font-size:12px;color:rgba(240,240,255,0.55);line-height:1.6">«На каком молоке сделать?» — предлагайте при заказе любого молочного напитка</div>
+          </div>
+        </div>
+      </div>
+      <div class="tip-card" style="grid-column:1/-1;background:rgba(0,240,255,0.04);border-color:rgba(0,240,255,0.15)">
+        <div class="tip-icon">🥛</div>
+        <div class="tip-title" style="color:#00f0ff;margin-bottom:14px">Альтернативное молоко — шпаргалка</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px">
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px">
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">🥥 Кокосовое</div>
+            <div style="font-size:11px;color:rgba(240,240,255,0.55);line-height:1.5">Сладковатое, тропическое. Хорошо в смузи и матча. Подходит при лактазной недостаточности.</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px">
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">🍌 Банановое</div>
+            <div style="font-size:11px;color:rgba(240,240,255,0.55);line-height:1.5">Мягкое, чуть сладкое. Хорошо пенится. Подходит тем, кто хочет что-то необычное.</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px">
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">🌾 Овсяное</div>
+            <div style="font-size:11px;color:rgba(240,240,255,0.55);line-height:1.5">Нейтральное, чуть зерновое. Лучше всего пенится. Самый популярный заменитель молока.</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px">
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">🌰 Миндальное</div>
+            <div style="font-size:11px;color:rgba(240,240,255,0.55);line-height:1.5">Лёгкое, с ореховым послевкусием. Меньше калорий. Не рекомендовать при аллергии на орехи.</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px">
+            <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">🥛 Безлактозное 1,8%</div>
+            <div style="font-size:11px;color:rgba(240,240,255,0.55);line-height:1.5">Низкокалорийное, без лактозы. Вкус близок к обычному молоку — идеально для тех, кто следит за калориями или не переносит лактозу.</div>
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+</main>
+
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-stripe" id="modal-stripe"></div>
+    <div class="modal-header">
+      <p class="modal-cat" id="modal-cat"></p>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-badges" id="modal-badges"></div>
+      <p class="ingr-label">Ингредиенты</p>
+      <div class="ingr-list" id="modal-ingr"></div>
+      <div id="modal-garnish"></div>
+      <div id="modal-allergens" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const drinks = {
+  coffee: [
+    { name: "Раф ваниль", cold: true, desc: "Нежный раф на сливочной основе с ванильной заготовкой. Мягкий, ароматный — идеальный выбор для тех, кто хочет что-то лаконичное и классическое.", time: "2–4 мин", volume: "300 мл", dish: "", garnish: "Рисуем веточку", ingr: [["Сливки 10%","250 гр"],["Эспрессо","1 шот"],["Ваниль п/ф","30 гр"]] },
+    { name: "Раф соленая карамель", desc: "Раф с насыщенной карамельной заготовкой и лёгкой солёной нотой. Завершается шариками Callebaut — хруст и шоколад в каждом глотке.", time: "2–4 мин", volume: "300 мл", dish: "", garnish: "Шарики Callebaut + веточка", ingr: [["Сливки 10%","250 гр"],["Эспрессо","1 шот"],["Соленая карамель п/ф","35 гр"],["Шарики Callebaut","3 гр"]] },
+    { name: "Раф урбеч", allergens: ["🥜 Орехи"], desc: "Раф с миндальным урбечем — ореховый, плотный, необычный. Посыпка какао добавляет горчинку и глубину. Для ценителей нестандартного вкуса.", time: "2–4 мин", volume: "300 мл", dish: "", garnish: "Посыпка какао", ingr: [["Урбеч","35 гр"],["Сливки 10%","250 гр"],["Эспрессо","1 шот"]] },
+    { name: "Латте груша в сливках", desc: "Сливочный латте с нежным вкусом груши. Пряная нота корицы и красивая веточка делают его настоящим осенним удовольствием.", time: "2–4 мин", volume: "300 мл", dish: "", garnish: "Корица + веточка", ingr: [["Сливочная груша п/ф","35 гр"],["Молоко","250 гр"],["Эспрессо","1 шот"]] },
+    { name: "Брусника лайм фильтр", allergens: ["🍋 Цитрус"], desc: "Фильтр-кофе с кордиалом из брусники и лайма. Освежающее сочетание кислинки ягоды и цитруса — лёгкий кофейный напиток без молока.", time: "1–3 мин", volume: "300 мл", dish: "", garnish: "Лайм колесо", ingr: [["Кордиал брусника лайм","50 гр"],["Фильтр кофе","250 гр"],["Лайм","5 гр"]] }
+  ],
+  cold: [
+    { name: "Эспрессо тоник классический", allergens: ["🍋 Цитрус"], desc: "Освежающий эспрессо тоник на базе Rocket. Двойной шот на льду — контраст горечи кофе и игристой тоничности. Хорошо в жару.", time: "3–5 мин", volume: "350 мл", dish: "Хайбол / ", garnish: "Лайм", ingr: [["Тоник Rocket","200 гр"],["Слайс лайма","10 гр"],["Эспрессо","2 шота"],["Лёд","150 гр"]] },
+    { name: "Бамбл апельсин", allergens: ["🍋 Цитрус"], desc: "Двойной эспрессо на свежевыжатом апельсиновом фреше. Карамельный сироп добавляет мягкость — яркий, летний, цитрусовый.", time: "4–8 мин", volume: "350 мл", dish: "Хайбол / ", garnish: "—", ingr: [["Фреш апельсин","250 гр"],["Лёд","150 гр"],["Эспрессо","2 шота"],["Карамельный сироп","10 гр"]] },
+    { name: "Chill brew Малина", allergens: ["🍋 Цитрус"], desc: "Холодный фильтр-кофе с кордиалом малина-гранат. Украшается брусничной пеной из сифона — ягодный, свежий, нежный.", time: "1–3 мин", volume: "350 мл", dish: "", garnish: "Брусничный крем", ingr: [["Кордиал малина гранат","50 гр"],["Фильтр кофе (чилл брю)","250 гр"],["Лёд","100 гр"],["Пена из брусники","30 гр"]] }
+  ],
+  noncoffee: [
+    { name: "Ходзича с халвой", isIced: true, allergens: ["🥜 Орехи"], desc: "Холодный японский чай ходзича с соленой карамелью и кремом из халвы. Ореховый, обволакивающий, непохожий ни на что. Хит для тех, кто не пьёт кофе.", time: "2–4 мин", volume: "300 мл", dish: "", garnish: "Крем из халвы + жареный кунжут", ingr: [["Сливочный крем халва","80 гр"],["Пф соленая карамель","40 гр"],["Лёд","100 гр"],["Ходзича концентрат","150 гр"],["Жареный кунжут","5 гр"]] },
+    { name: "Какао молочный", desc: "Приготовлен как настоящий латте — какао взбивается в тяван с горячей водой, процеживается через сито, молоко взбивается с рисунком. Классика с характером.", time: "3–5 мин", volume: "300 мл", dish: "", garnish: "Рисунок тюльпан / розетта", ingr: [["Какао","10 гр"],["Молоко","250 гр"],["Вода +50°","40 гр"]] },
+    { name: "Какао Creamy", cold: true, desc: "Шоколад 53% прогревается с молоком до 95° без пенки, затем смешивается с холодным молоком. Подаётся в  с пышным сливочным кремом и какао.", time: "3–6 мин", volume: "300 мл", dish: "", garnish: "Посыпка какао", ingr: [["Шоколад 53%","30 гр"],["Молоко","200 гр"],["Крем сливочный п/ф","70 гр"]] },
+    { name: "Матча латте", cold: true, desc: "Японская матча longjong разводится в воде 65°, процеживается через сито и соединяется со взбитым молоком. Чистый, травяной, уравновешенный вкус.", time: "3–5 мин", volume: "300 мл", dish: "", garnish: "Рисунок тюльпан / розетта", ingr: [["Матча longjong","2 гр"],["Вода (до 65°)","20 гр"],["Молоко","250 гр"]] },
+    { name: "Цикорий Баноффи", desc: "Альтернатива кофе на цикории с банановой карамелью. Сладкий, мягкий, без кофеина — отличный вечерний напиток для гостей, которые следят за сном.", time: "3–5 мин", volume: "300 мл", dish: "", garnish: "Рисунок тюльпан / розетта", ingr: [["Цикорий банан карамель","8 гр"],["Молоко","250 гр"],["Вода горячая","20 гр"]] },
+    { name: "Матча Soft", isIced: true, desc: "Холодный слоистый напиток: клубничный кордиал и молоко на дне, поверх — нежный крем из матчи. Красивый, освежающий, инстаграмный.", time: "2–4 мин", volume: "300 мл", dish: "", garnish: "Крем из матчи + матча", ingr: [["Сливочный крем матча","60 гр"],["Кордиал клубника","40 гр"],["Лёд","100 гр"],["Молоко 3,2%","150 гр"],["Матча","0,3 гр"]] }
+  ],
+  lemonade: [
+    { name: "Peach Bloom", allergens: ["🍋 Цитрус"], desc: "Персиковый лимонад на жасминовом чае с фрешем лайма и сиропом топинамбура. Цветочный, сладкий, с лёгкой кислинкой — украшается мармеладкой на шпажке.", time: "2–4 мин", volume: "350 мл", dish: "", garnish: "Мармеладка", ingr: [["Сироп персик","25 гр"],["Чай концентрат жасмин","35 гр"],["Лёд","120 гр"],["Газированная вода","150 гр"],["Сироп топинамбура","20 гр"],["Мармеладка","6 гр"],["Лайм фреш","20 гр"]] },
+    { name: "Barry Grain (cloud)", allergens: ["🍋 Цитрус"], desc: "Малина-гранат и гречишный чай с ванилью Бурбон. Тёмный, ягодный, с лёгкой горчинкой гречихи. Украшается свежей голубикой и сублимированной малиной.", time: "2–4 мин", volume: "350 мл", dish: "", garnish: "Голубика + сублимированная малина", ingr: [["Кордиал малина гранат","50 гр"],["Чай концентрат гречиха","35 гр"],["Лёд","120 гр"],["Газированная вода","150 гр"],["Голубика","5 гр"],["Малина сублимированная","3 гр"],["Сироп ваниль бурбон","10 гр"]] },
+    { name: "Blue Wild", allergens: ["🍋 Цитрус"], desc: "Чёрная смородина с лаймом на улуне с османтусом. Тёмно-фиолетовый напиток с цветочным послевкусием. Украшается сублимированной черникой.", time: "2–4 мин", volume: "350 мл", dish: "", garnish: "Черника сублимированная", ingr: [["Кордиал смородина лайм","50 гр"],["Чай концентрат улун с османтусом","35 гр"],["Лёд","120 гр"],["Газированная вода","150 гр"],["Черника сублимированная","1 гр"],["Сироп ваниль бурбон","20 гр"]] },
+    { name: "Tropic", allergens: ["🍋 Цитрус"], desc: "Манго-маракуйя кордиал с газировкой и воздушной пеной из манго. Яркий, тропический, с нежной пенной шапкой — летнее настроение в стакане.", time: "2–5 мин", volume: "350 мл", dish: "Хайбол / ", garnish: "Пена манго маракуйя", ingr: [["Кордиал манго маракуйя","50 гр"],["Газированная вода","120 гр"],["Лёд","100 гр"],["Пена манго маракуйя","30 гр"]] }
+  ],
+  smoothie: [
+    { name: "Смузи манго кокос", desc: "Тропический смузи из пюре манго и кокосового молока с персиком. Кремовый, сладкий, без кофе — отличный выбор для детей и тех, кто хочет лёгкий перекус.", time: "2–4 мин", volume: "300 мл", dish: "", garnish: "Карточка на прищепке", ingr: [["Пюре манго","50 гр"],["Кокосовое молоко","200 гр"],["Лёд","100 гр"],["Кокосовый сироп","10 гр"],["Сироп персик","10 гр"]] },
+    { name: "Смузи черника банан", allergens: ["🍋 Цитрус"], desc: "Черника, банан, фреш лайма — насыщенный фиолетовый смузи с тропической ноткой. Сытный и освежающий одновременно.", time: "2–4 мин", volume: "300 мл", dish: "", garnish: "Черника сублимированная", ingr: [["Пюре черника","50 гр"],["Банан","100 гр"],["Лёд","100 гр"],["Сироп банановый","20 гр"],["Вода фильтрованная","50 гр"],["Фреш лайма","20 гр"]] },
+    { name: "Фрапучино урбеч с карамелью", allergens: ["🥜 Орехи","🍋 Цитрус"], desc: "Кофейный фрапучино с миндальным урбечем, мороженым и соленой карамелью. Насыщенный ореховый вкус, украшается крошкой фисташек.", time: "2–4 мин", volume: "350 мл", dish: "", garnish: "Крошка из фисташек", ingr: [["Эспрессо","1 шот"],["Миндальный урбеч","30 гр"],["Молоко 3,2%","100 гр"],["Пф соленая карамель","30 гр"],["Мороженое ваниль","100 гр"],["Лёд","100 гр"],["Крошка из фисташек","2 гр"]] },
+    { name: "Фрапучино брауни", allergens: ["🥜 Орехи"], desc: "Шоколадный фрапучино с тёмным шоколадом 53%, мороженым и печеньем — насыщенный, десертный. Украшается шариком мороженого и какао.", time: "1–3 мин", volume: "350 мл", dish: "", garnish: "Шарик мороженого + посыпка какао", ingr: [["Эспрессо","1 шот"],["Шоколадный сироп","10 гр"],["Молоко 3,2%","150 гр"],["Печенье Любятово","30 гр"],["Тёмный шоколад Sicao 53%","30 гр"],["Какао Barry","1 гр"],["Лёд","80 гр"],["Мороженое ваниль","100 гр"]] }
+  ],
+  tea: [
+    { name: "Тропический", desc: "Горячий чай из жасминового концентрата с кордиалом манго-маракуйя. Сладкий, ароматный, украшается бутонами жасмина. Подаётся в чайнике на 600 мл.", time: "1–4 мин", volume: "600 мл", dish: "Чайник", garnish: "Бутоны жасмина", ingr: [["Кордиал манго маракуйя","50 гр"],["Чай концентрат жасмин","50 гр"],["Вода горячая","500 гр"],["Бутоны жасмина","1 гр"]] },
+    { name: "Ягодный", desc: "Улун с османтусом, малина-гранат и чёрная смородина с лаймом — согревающий ягодный чай с сушёной мятой. Прогревается с помощью стимера.", time: "1–3 мин", volume: "600 мл", dish: "Чайник", garnish: "—", ingr: [["Кордиал малина гранат","30 гр"],["Чай концентрат улун с османтусом","50 гр"],["Кордиал черная смородина лайм","30 гр"],["Мята сушёная","1 гр"],["Вода","500 гр"]] }
+  ]
+};
+
+const catMeta = {
+  coffee:    { label: "Авторский кофе",      stripe: "linear-gradient(90deg,#ff2d78,#ff8c42)" },
+  cold:      { label: "Холодный кофе",       stripe: "linear-gradient(90deg,#00f0ff,#0080ff)" },
+  noncoffee: { label: "Не кофе",             stripe: "linear-gradient(90deg,#39ff6e,#00c896)" },
+  lemonade:  { label: "Лимонад",             stripe: "linear-gradient(90deg,#ffdd00,#ff8c00)" },
+  smoothie:  { label: "Смузи & Фрапучино",   stripe: "linear-gradient(90deg,#bf5fff,#ff2d78)" },
+  tea:       { label: "Чай",                 stripe: "linear-gradient(90deg,#ff6b9d,#c44dff)" }
+};
+
+function renderCards() {
+  Object.entries(drinks).forEach(([cat, items]) => {
+    const el = document.getElementById(cat + '-cards');
+    if (!el) return;
+    el.innerHTML = items.map((d, i) => `
+      <div class="card" onclick="openModal('${cat}',${i})">
+        <div class="card-stripe ${cat}"></div>
+        <div class="card-body">
+          <p class="card-cat ${cat}">${catMeta[cat].label}</p>
+          <h3 class="card-name">${d.name}</h3>
+          <p class="card-desc">${d.desc}</p>
+          <div class="card-meta">
+            <span class="badge badge-time ${d.time.startsWith('1') ? 'fast' : ''}">⏱ ${d.time}</span>
+            <span class="badge badge-vol">${d.volume}</span>
+            ${d.dish ? `<span class="badge badge-dish">${d.dish}</span>` : ""}
+          </div>
+          ${d.cold ? '<div style="margin-top:8px"><span class="badge badge-cold">❄️ Можно сделать холодным</span></div>' : ''}
+          ${d.isIced ? '<div style="margin-top:8px"><span class="badge badge-iced">🧊 Подаётся холодным</span></div>' : ''}
+          ${d.allergens?.length ? `<div class="allergens">${d.allergens.map(a=>`<span class="allergen-tag">${a}</span>`).join('')}</div>` : ''}
+        </div>
+      </div>`).join('');
+  });
+}
+
+function openModal(cat, i) {
+  const d = drinks[cat][i];
+  const m = catMeta[cat];
+  document.getElementById('modal-stripe').style.background = m.stripe;
+  document.getElementById('modal-cat').textContent = m.label;
+  document.getElementById('modal-title').textContent = d.name;
+  document.getElementById('modal-desc').textContent = d.desc;
+  document.getElementById('modal-badges').innerHTML = `
+    <span class="badge badge-time">⏱ ${d.time}</span>
+    <span class="badge badge-vol">${d.volume}</span>
+    ${d.dish ? `<span class="badge badge-dish">${d.dish}</span>` : ""}`;
+  document.getElementById('modal-ingr').innerHTML = d.ingr.map(([n,q])=>
+    `<div class="ingr-row"><span class="ingr-name">${n}</span><span class="ingr-qty">${q}</span></div>`).join('');
+  const gb = document.getElementById('modal-garnish');
+  gb.innerHTML = (d.garnish && d.garnish !== '—')
+    ? `<div class="garnish-row">🎨 <span>Гарниш:</span> ${d.garnish}</div>` : '';
+  const ab = document.getElementById('modal-allergens');
+  ab.innerHTML = d.allergens?.length
+    ? `<div class="allergens">${d.allergens.map(a=>`<span class="allergen-tag">${a}</span>`).join('')}</div>` : '';
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('overlay')) return;
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+const classicBlack = [
+  {
+    name: "Эспрессо",
+    desc: "Основа всех кофейных напитков. Двойной шот, подаём со стаканом воды и ложкой.",
+    time: "1–3 мин", volume: "45 гр", dish: "",
+    garnish: "Стакан воды + ложка",
+    ingr: [["Эспрессо","2 шота"]]
+  },
+  {
+    name: "Американо",
+    cold: true,
+    desc: "Тройной эспрессо, разбавленный горячей водой 83°. Эспрессо вливаем в воду.",
+    time: "1–3 мин", volume: "300 мл", dish: "",
+    garnish: "—",
+    ingr: [["Вода 83°","270 гр"],["Эспрессо","3 шота"]]
+  },
+  {
+    name: "Американо малый",
+    cold: true,
+    desc: "Двойной эспрессо, разбавленный горячей водой 83°. Эспрессо вливаем в воду.",
+    time: "1–3 мин", volume: "200 мл", dish: "",
+    garnish: "—",
+    ingr: [["Вода 83°","180 гр"],["Эспрессо","2 шота"]]
+  },
+  {
+    name: "Пуровер",
+    grain: true,
+    desc: "Фильтр-кофе, приготовленный методом пуровер через воронку V60. Чистый, прозрачный вкус — раскрывает все дескрипторы зерна.",
+    time: "6–8 мин", volume: "210 мл", dish: "",
+    garnish: "—",
+    ingr: [["Фильтр кофе","18 гр"],["Вода 93°","180 мл"]]
+  },
+  {
+    name: "Аэропресс",
+    grain: true,
+    desc: "Фильтр-кофе под давлением через аэропресс. Насыщенный, плотный, с мягкой кислотностью — метод раскрывает сладость зерна.",
+    time: "6–8 мин", volume: "180 мл", dish: "",
+    garnish: "—",
+    ingr: [["Фильтр кофе","18 гр"],["Вода 93°","210 мл"]]
+  },
+  {
+    name: "Батч брю фильтр малый",
+    desc: "Фильтр-кофе из термоса батч брю. Готовится заранее партией — стабильный вкус в течение всей смены.",
+    time: "1–3 мин", volume: "200 мл", dish: "",
+    garnish: "—",
+    ingr: [["Батч брю фильтр","200 мл"]]
+  },
+  {
+    name: "Батч брю фильтр",
+    desc: "Фильтр-кофе из термоса батч брю. Готовится заранее партией — стабильный вкус в течение всей смены.",
+    time: "1–3 мин", volume: "300 мл", dish: "",
+    garnish: "—",
+    ingr: [["Батч брю фильтр","300 мл"]]
+  }
+];
+
+const classicMilk = [
+  {
+    name: "Капучино",
+    desc: "Классический капучино — взбитое молоко вливается в эспрессо. Питчинг, плотная шапка пены.",
+    time: "1–3 мин", volume: "300 мл", dish: "",
+    garnish: "Питчинг",
+    ingr: [["Молоко 3,2%","270 гр"],["Эспрессо","2 шота"]]
+  },
+  {
+    name: "Капучино малый",
+    desc: "Малый капучино — более концентрированный, плотная текстура молока. Питчинг.",
+    time: "1–3 мин", volume: "200 мл", dish: "",
+    garnish: "Питчинг",
+    ingr: [["Молоко 3,2%","180 гр"],["Эспрессо","1 шот"]]
+  },
+  {
+    name: "Латте",
+    cold: true,
+    desc: "Нежный латте — больше молока, мягче вкус. Молоко вливается в эспрессо питчингом.",
+    time: "1–3 мин", volume: "300 мл", dish: "",
+    garnish: "Питчинг",
+    ingr: [["Молоко 3,2%","270 гр"],["Эспрессо","1 шот"]]
+  },
+  {
+    name: "Флэт Уайт",
+    desc: "Двойной шот с меньшим количеством молока — интенсивный кофейный вкус. Питчинг.",
+    time: "1–3 мин", volume: "200 мл", dish: "",
+    garnish: "Питчинг",
+    ingr: [["Молоко 3,2%","180 гр"],["Эспрессо","2 шота"]]
+  }
+];
+
+function renderClassic(arr, containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = arr.map((d, i) => `
+    <div class="card" onclick="openClassicModal('${containerId}',${i})">
+      <div class="card-stripe" style="background:linear-gradient(90deg,#c8a96e,#8b5e3c)"></div>
+      <div class="card-body">
+        <p class="card-cat" style="color:#c8a96e">Кофейная классика</p>
+        <h3 class="card-name">${d.name}</h3>
+        <p class="card-desc">${d.desc}</p>
+        <div class="card-meta">
+          <span class="badge badge-time ${d.time.startsWith('1') ? 'fast' : ''}">⏱ ${d.time}</span>
+          <span class="badge badge-vol">${d.volume}</span>
+          ${d.dish ? `<span class="badge badge-dish">${d.dish}</span>` : ""}
+        </div>
+        ${d.cold ? '<div style="margin-top:8px"><span class="badge badge-cold">❄️ Можно сделать холодным</span></div>' : ''}
+        ${d.grain ? '<div style="margin-top:8px"><span class="badge badge-grain">☕ Зерно на выбор</span></div>' : ''}
+      </div>
+    </div>`).join('');
+}
+
+renderClassic(classicBlack, 'classic-black-cards');
+renderClassic(classicMilk, 'classic-milk-cards');
+
+const classicMap = { 'classic-black-cards': classicBlack, 'classic-milk-cards': classicMilk };
+
+function openClassicModal(containerId, i) {
+  const d = classicMap[containerId][i];
+  document.getElementById('modal-stripe').style.background = 'linear-gradient(90deg,#c8a96e,#8b5e3c)';
+  document.getElementById('modal-cat').textContent = 'Кофейная классика';
+  document.getElementById('modal-title').textContent = d.name;
+  document.getElementById('modal-desc').textContent = d.desc;
+  document.getElementById('modal-badges').innerHTML = `
+    <span class="badge badge-time">⏱ ${d.time}</span>
+    <span class="badge badge-vol">${d.volume}</span>
+    ${d.dish ? `<span class="badge badge-dish">${d.dish}</span>` : ""}`;
+  document.getElementById('modal-ingr').innerHTML = d.ingr.map(([n,q])=>
+    `<div class="ingr-row"><span class="ingr-name">${n}</span><span class="ingr-qty">${q}</span></div>`).join('');
+  const gb = document.getElementById('modal-garnish');
+  gb.innerHTML = (d.garnish && d.garnish !== '—')
+    ? `<div class="garnish-row">🎨 <span>Гарниш:</span> ${d.garnish}</div>` : '';
+  document.getElementById('modal-allergens').innerHTML = '';
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+renderCards();
+</script>
+</body>
+</html>
